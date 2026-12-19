@@ -104,9 +104,9 @@ Quoted from the task (2026-12-19, D-486):
 8. Who started it, footer (Impressum, Privacy, contact, licence).
 
 **Hero planes:**
-- far (rate 0.5 of scroll, lags): four small app windows at 45 to 60 percent opacity with a hairline border, one ghosted and dashed (an app that closed), thin lines from card to the live ones.
+- far (rate 0.5 of scroll, lags): four small phone-shaped app windows (dating apps live on phones) at about 60 percent opacity, each showing the same profile as the card, one ghosted and dashed (an app that closed), thin lines from the card to the live ones.
 - subject (rate 0.25): the profile card, tilted -2.5deg, with a dashed tether down to the home (an SVG house with one flat amber window). Card, tether and house are one plane and stay connected.
-- near (rate -0.25, moves faster than the page): three large blurred app windows cropped by the hero edge at the far right and bottom. Never over words.
+- near (rate -0.25, moves faster than the page): three larger blurred phone windows cropped by the hero edge at the right and bottom-left; one crosses the empty corner of the card. Never over words.
 - atmosphere: grain on the deep teal, a vertical gradient.
 - type: on top, left on desktop; above the art on phone.
 - scroll payoff: as the hero leaves, the near and far app windows fade and drift away while the card and the house stay in view longest, and the window in the house brightens by contrast.
@@ -122,21 +122,50 @@ Quoted from the task (2026-12-19, D-486):
 
 ## Claims to confirm
 
-Things the page says that are inferred, framed by us or not directly stated in the source files. Michael or the owner of the protocol confirms each before the page goes live.
+Things the page says that are inferred, framed by us or not directly stated in the source files. Michael (or the owner of the protocol) confirms each before the page goes live.
 
-1. "Dating apps close." (and the idea that an app closing takes profiles, matches and chats with it) is stated as a general fact of the market, without naming any company. It is Michael's framing.
-2. "Matches and chats stay with the app that held them. The profile is the part you can carry." The source says apps keep likes, matches and chats under their own rules and only the profile and listings are portable. Michael's wording was that an app closing does not take your profile; the page does not promise the chats.
-3. The market statement ("a new app does not have to win a database before it can compete") is our wording of Michael's "levelled, democratized, for new companies". Check the wording.
-4. "Other dating projects exist on AT Protocol" (from the brief, "at least one"). The page does not name them.
-5. "Cherishly is the first app that uses it, and a client, not the owner of the standard." Source: README ("Cherishly is the first client, not the owner of the standard"). Whether Cherishly is currently open to all (or invite only) is not said on the page.
-6. "The Together Test is a free questionnaire about what you want from a relationship." "Free" is from the brief; the description is from the Together Test's own tool description.
-7. "Cherry Seed" description: "nobody swipes: you like a profile with a first message, and when the liked account likes back, you match and can chat" is from apps/cherry-seed/README.md. "Open-source" matches the repository's Apache 2.0 licence once it is public; its own README says "see LICENSE once published".
-8. The code repository goes public today (brief). The page links to https://github.com/MichaelZelbel/open-dating-protocol and to files in `main`; those links 404 until it is public.
-9. The origin line: "Michael Zelbel's personal AI, Godspeed Mission Control, put his interests together ... and came up with the Open Dating Protocol." From his words today. Naming him as the person behind it is a decision for him.
-10. Draft number "0.4" comes from the title of spec/PROTOCOL.md ("draft 0.4").
-11. Legal: Impressum and privacy policy are adapted from the Porchlight (Cherishly) pages and use exactly OPERATOR and LEGAL_UPDATED from legal.ts. The operator is a UK limited company while the site is run from Germany; the imprint keeps the model's German wording (Section 5 DDG). The privacy policy's date (19 December 2026) is our choice, since the model's LEGAL_UPDATED (17 November 2026) predates this site. GitHub's postal address, its role as processor and the data-transfer basis (EU-US Data Privacy Framework or standard contractual clauses) are stated from general knowledge of GitHub's published terms, not verified against GitHub's current statement today. A lawyer or Michael should read both pages once.
-12. "Apache 2.0": the repository has the Apache 2.0 LICENSE.
+1. "Dating apps close." and "When a dating app closes, it can take your profile, your matches and your chats with it", stated as a general fact of the market, without naming any company. This is Michael's framing.
+2. "Matches and chats stay with the app that held them. The profile is the part you carry." The source says apps keep likes, matches and chats under their own rules and only the profile and listings are portable. The page does not promise the chats.
+3. The market statement ("a new app does not need to win a database first. It can compete on how well it helps people meet") is our wording of Michael's "levelled, democratized, for new companies".
+4. "Another dating project already exists on AT Protocol." From the brief ("at least one"). The page names none.
+5. "Cherishly is the first app that uses the protocol ... a client of the standard, not its owner ... for adults." README says first client, not the owner; "for adults" is from Cherishly's own imprint text. Whether Cherishly is open to everyone or invite only is not on the page.
+6. "The Together Test is a free questionnaire about what you want from a relationship." "Free" is from the brief.
+7. Cherry Seed: "an open sample dating app, exported from Cherishly's code without Cherishly's closed parts. Nobody swipes. You like a profile with a first message, and when that person likes you back, you match and can chat." From apps/cherry-seed/README.md. Its licence is not stated on the page; the README says "see LICENSE once published" and MISSION.md lists Cherry Seed's licence as undecided. The footer says the project is open source under Apache 2.0, which holds for the repository's LICENSE; confirm it covers Cherry Seed.
+8. The repository goes public today (brief). Every GitHub link on the page (repository, protocol draft, Cherry Seed, home guide, LICENSE, the clone command) fails until it is public.
+9. The origin line names Michael Zelbel and says his personal AI, Godspeed Mission Control, put his interests together and came up with the protocol. From his words today; naming him as the person behind it is his decision.
+10. "Version 0.4" is from the title of spec/PROTOCOL.md ("draft 0.4").
+11. "A home's backups can keep it for up to 30 days": from FULL-HOME.md (30-day expiry of older encrypted backups on the home).
+12. Who operates pds.opendatingprotocol.com and accounts.opendatingprotocol.com is not stated on the legal pages. If Zelbel Limited operates them, the Impressum and privacy policy need a sentence about that; today they cover this website only.
+13. Legal pages: adapted from the Porchlight (Cherishly) pages with exactly OPERATOR and LEGAL_UPDATED from legal.ts. The operator is a UK limited company while the site is run from Germany; the imprint keeps the model's German wording (Section 5 DDG). The privacy policy carries its own date (19 December 2026) because the model's imprint date (17 November 2026) predates this site. GitHub's postal address, that GitHub processes visitors' IP addresses in server logs, that we have no access to those logs, and the data-transfer basis (EU-US Data Privacy Framework or standard contractual clauses) are stated from general knowledge of GitHub's published terms, not checked against GitHub's current statement today. A lawyer or Michael should read both pages once.
+14. "Apache 2.0": the protocol repository has the Apache 2.0 LICENSE.
+15. GitHub Pages serves every file in the repository root, including this DESIGN.md, README.md, build.mjs, src/ and tools/. Before the site goes live, decide whether DESIGN.md (it lists the unconfirmed claims above and the legal remarks) stays in the public repository.
+
+## Review of the built page (fresh eyes, 2026-12-19)
+
+Two independent reviewers (Claude, model opus, neither saw the build conversation): one read the screenshots as a designer, one read every visible sentence against the protocol repository.
+
+**Design reviewer, and what changed**
+- The hero was a flat picture with parallax on it, the app windows were desktop browser frames (dating apps live on phones), and the lit window was outshouted by the amber button. Changed: the app windows are now phone-shaped and each shows the same profile as the card (same avatar, lines and chips), the hero button is light on the teal so amber belongs to the window only, the house is about 2.5 times larger with a ground line and a bigger lit window, one near-plane window now crosses the empty corner of the card, and the card sits further left so a far window passes behind its edge.
+- The lower hero was empty and littered (a stray glyph, an orphan dotted line, a near-invisible closed window). Changed: the dotted line and the skeleton inside the closed window are gone, the closed window is a clear dashed phone outline, and the hero is shorter (86 percent of the viewport height).
+- The install command broke mid-word. Changed: no wrapping, the block scrolls sideways when it must (keyboard reachable), and the builder column is wider so the command fits on desktop.
+- Empty rules and a floating paragraph near the end. Changed: one rule removed, the dating section is a single column with the Together Test line under the Cherishly button.
+- The "Today" diagram said nothing. Changed: the third app is a dashed, empty tile ("An app that has closed") so the loss shows; it lines up with the diagram below.
+- A near-plane window sat behind the nav. Changed: moved to the right edge.
+- A stock avatar silhouette (the plan says no people) is now an abstract ring. Two rhetorical questions in headings are now plain statements.
+- Declined: the reviewer's "every section is a hairline list" point. How it works, the builder links and the facts list are each a real list of a different kind (a sequence, links, definitions) and the honest-limits section reads best as plain definitions. The repeated left text and right content split now appears twice (Why, Build).
+
+**Fact reviewer, and what changed**
+- "Cherry Seed is a complete open-source sample dating app" was contradicted by its README (exported without Cherishly's closed parts, licence "once published"). Now: an open sample dating app exported from Cherishly's code without its closed parts.
+- "Clear their copies" overstated the spec. Now: remove it from their own indexes and caches, a home's backups can keep it up to 30 days, nothing erases a screenshot.
+- "Works in every app that joins" (hero, meta, og) overclaimed. Now: any app you approve can use it.
+- Other softened lines: "Two approved apps can use the same profile"; "the original is a record ... not in an app's database"; "When a dating app closes, it can take your profile ..."; "Another dating project already exists on AT Protocol" (the brief says at least one); new fields "within the published record types" are only added as optional; setup now names the mail account and says local backups.
+- Legal pages: removed "We checked the linked pages" (not something we did), removed the contract and consent legal bases and the portability and withdraw-consent rights (this site processes nothing under contract or consent), added Godspeed Mission Control to the list of linked sites, the imprint says "open draft", and the sentence "It offers no accounts" now says "This website offers no accounts".
+- Declined: the reviewer's suggestion to remove DESIGN.md from the root before launch is passed on to the caller (see below), because the task asked for DESIGN.md in this repository.
 
 ## Verification log
 
-(filled in after the build: check script runs, screenshots, reviewers)
+- Check script: `node check.mjs --serve .` on `/`, `/impressum/`, `/privacy/` and `/404.html`. Final run: 0 FAIL on all four. The script's WARN "no images or media" on the three Read-mode pages is expected (they are flat on purpose).
+- Run 1 had 7 FAIL (SVG label contrast read from the wrong colour property, a heading box overlapping the figure caption because the diagram's viewBox was too short, and the copy button overlapping the first command line). Runs 2 to 5 fixed them; run 5 (home) and run 6 (all pages) supersede run 1.
+- The shipped script crashes on inline SVG `<text>` (it reads `innerText`, which SVG elements do not have). It was run from a copy with that one line changed to fall back to `textContent`; nothing else differs. The shipped script should get the same fix.
+- Not verified: a real phone, Safari and Firefox, the live deployment (nothing is deployed), whether the GitHub repository links resolve (the repository was not public when this was built), whether cherishly.love, togethertest.org and godspeedmissioncontrol.com resolve, motion as a visitor feels it.
+

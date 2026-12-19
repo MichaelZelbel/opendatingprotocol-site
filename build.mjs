@@ -94,9 +94,8 @@ const footer = `<footer class="footer">
 const tail = `<script src="${JS}" defer></script>\n</body>\n</html>\n`;
 
 // ---------- home page ----------
-function appWin(cls, bars = 3) {
-  const lines = Array.from({ length: bars }, (_, i) => `<i style="--w:${[72, 54, 64, 40][i % 4]}%"></i>`).join("");
-  return `<div class="win ${cls}"><span class="win__dots"><b></b><b></b><b></b></span><span class="win__img"></span>${lines}</div>`;
+function appWin(cls) {
+  return `<div class="win ${cls}"><span class="win__pill"></span><span class="win__av"></span><i style="--w:78%"></i><i style="--w:52%"></i><span class="win__chips"><b></b><b></b></span></div>`;
 }
 
 const home = `${head({
@@ -118,16 +117,15 @@ const home = `${head({
   <div class="hero__art" role="img" aria-label="A dating profile card tethered to a small house with one lit window. App windows around it fade away while the card and the house stay.">
     <div class="layer layer--far" data-depth="far">
       ${appWin("win--a")}
-      ${appWin("win--b", 2)}
+      ${appWin("win--b")}
       ${appWin("win--c")}
-      ${appWin("win--ghost", 2)}
+      ${appWin("win--ghost")}
     </div>
     <div class="layer layer--subject" data-depth="subject">
       <div class="subject">
         <svg class="reads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M96 40 C 118 30, 130 18, 148 6" vector-effect="non-scaling-stroke"/>
           <path d="M98 62 C 120 64, 128 78, 144 92" vector-effect="non-scaling-stroke"/>
-          <path class="dead" d="M4 70 C -10 78, -20 82, -32 86" vector-effect="non-scaling-stroke"/>
         </svg>
         <div class="card">
           <div class="card__top">
@@ -143,7 +141,7 @@ const home = `${head({
         </div>
         <span class="tether" aria-hidden="true"></span>
         <div class="house">
-          <svg viewBox="0 0 120 108" aria-hidden="true" focusable="false"><path d="M12 54 60 12l48 42v48H12z" fill="var(--deeper)" stroke="var(--on-deep)" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="58" width="24" height="26" rx="3" fill="var(--accent)"/></svg>
+          <svg viewBox="-16 0 152 112" aria-hidden="true" focusable="false"><path d="M-16 104H136" stroke="var(--on-deep-soft)" stroke-width="2" opacity="0.55"/><path d="M12 54 60 12l48 42v48H12z" fill="var(--deeper)" stroke="var(--on-deep)" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="56" width="32" height="34" rx="4" fill="var(--accent)"/></svg>
           <span class="house__label">Your account</span>
         </div>
       </div>
@@ -151,13 +149,13 @@ const home = `${head({
     <div class="layer layer--near" data-depth="near">
       ${appWin("win--n1")}
       ${appWin("win--n2")}
-      ${appWin("win--n3", 2)}
+      ${appWin("win--n3")}
     </div>
   </div>
 
   <div class="wrap hero__copy">
     <h1>Dating apps close.<br>Your profile shouldn\u2019t.</h1>
-    <p class="lede">Shared rules for dating apps: your profile lives in your own account and works in every app that joins.</p>
+    <p class="lede">Shared rules for dating apps. Your profile lives in your own account, and any app you approve can use it.</p>
     <div class="actions">
       <a class="btn btn--primary" href="${LINKS.repo}">Code on GitHub</a>
       <a class="btn btn--ghost" href="#build">Run your own home</a>
@@ -170,22 +168,26 @@ const home = `${head({
   <div class="wrap why__grid">
     <div class="why__text">
       <h2 id="why-h">Today, the app owns your profile.</h2>
-      <p>When a dating app closes, your profile, your matches and your chats close with it. You start again from nothing.</p>
+      <p>When a dating app closes, it can take your profile, your matches and your chats with it. You start again from nothing.</p>
       <p>With Open Dating Protocol, your profile lives in your own AT Protocol account. Apps read it with your permission. An app can close. Your profile stays.</p>
       <p class="why__note">Matches and chats stay with the app that held them. The profile is the part you carry.</p>
     </div>
     <div class="why__figs">
       <figure class="fig fig--today">
-        <svg viewBox="0 0 480 144" role="img" aria-labelledby="fig1-t">
-          <title id="fig1-t">Today: three apps, each holding its own separate copy of your profile.</title>
+        <svg viewBox="0 0 480 160" role="img" aria-labelledby="fig1-t">
+          <title id="fig1-t">Today: three apps, each holding its own copy of your profile. One app has closed, and its copy is gone with it.</title>
           ${[0, 1, 2]
             .map((i) => {
               const x = 8 + i * 156;
-              return `<g transform="translate(${x} 8)"><rect width="148" height="128" rx="14" class="fg-box"/><rect x="18" y="20" width="112" height="70" rx="9" class="fg-card"/><circle cx="40" cy="42" r="9" class="fg-dot"/><rect x="58" y="36" width="56" height="6" rx="3" class="fg-bar"/><rect x="58" y="48" width="38" height="6" rx="3" class="fg-bar"/><rect x="30" y="68" width="88" height="6" rx="3" class="fg-bar"/><text x="74" y="115" text-anchor="middle" class="fg-label">${["An app", "Another app", "A third app"][i]}</text></g>`;
+              const ghost = i === 2;
+              const label = ghost
+                ? `<text x="74" y="116" text-anchor="middle" class="fg-label fg-label--small">An app that</text><text x="74" y="136" text-anchor="middle" class="fg-label fg-label--small">has closed</text>`
+                : `<text x="74" y="124" text-anchor="middle" class="fg-label fg-label--small">${["An app", "Another app"][i]}</text>`;
+              return `<g transform="translate(${x} 8)"><rect width="148" height="148" rx="14" class="fg-box${ghost ? " fg-box--today-ghost" : ""}"/><rect x="18" y="20" width="112" height="70" rx="9" class="fg-card${ghost ? " fg-card--ghost" : ""}"/>${ghost ? "" : `<circle cx="40" cy="42" r="9" class="fg-dot"/><rect x="58" y="36" width="56" height="6" rx="3" class="fg-bar"/><rect x="58" y="48" width="38" height="6" rx="3" class="fg-bar"/><rect x="30" y="68" width="88" height="6" rx="3" class="fg-bar"/>`}${label}</g>`;
             })
             .join("")}
         </svg>
-        <figcaption>Today: a separate profile in every app, and each app keeps its own.</figcaption>
+        <figcaption>Today: every app keeps its own copy of your profile. When an app closes, its copy goes with it.</figcaption>
       </figure>
       <figure class="fig fig--protocol">
         <svg viewBox="0 0 480 390" role="img" aria-labelledby="fig2-t">
@@ -197,7 +199,7 @@ const home = `${head({
           </g>
           <g transform="translate(10 8)"><rect width="140" height="66" rx="14" class="fg-box"/><text x="70" y="40" text-anchor="middle" class="fg-label">An app</text></g>
           <g transform="translate(170 8)"><rect width="140" height="66" rx="14" class="fg-box"/><text x="70" y="40" text-anchor="middle" class="fg-label">Another app</text></g>
-          <g transform="translate(330 8)"><rect width="140" height="66" rx="14" class="fg-box fg-box--ghost"/><text x="70" y="30" text-anchor="middle" class="fg-label fg-label--ghost">An app that</text><text x="70" y="53" text-anchor="middle" class="fg-label fg-label--ghost">has closed</text></g>
+          <g transform="translate(330 8)"><rect width="140" height="66" rx="14" class="fg-box fg-box--ghost"/><text x="70" y="30" text-anchor="middle" class="fg-label fg-label--ghost fg-label--small">An app that</text><text x="70" y="53" text-anchor="middle" class="fg-label fg-label--ghost fg-label--small">has closed</text></g>
           <g transform="translate(120 140)">
             <path d="M8 92 120 8 232 92v108H8z" class="fg-home"/>
             <rect x="36" y="104" width="168" height="84" rx="12" class="fg-card"/>
@@ -222,14 +224,14 @@ const home = `${head({
         <span class="steps__n" aria-hidden="true">1</span>
         <div>
           <h3>Your profile lives in your account.</h3>
-          <p>It is a record in a private space on the home server of your AT Protocol account, not in an app\u2019s own database. An adult\u2019s profile, a couple\u2019s or a group\u2019s.</p>
+          <p>The original is a record in a private space on the home server of your AT Protocol account, not in an app\u2019s database. It can describe one adult, a couple or a group.</p>
         </div>
       </li>
       <li>
         <span class="steps__n" aria-hidden="true">2</span>
         <div>
           <h3>Apps you approve can read it.</h3>
-          <p>Only apps on the space\u2019s approved list can read the profile. Two approved apps use the same profile, and the owner can add or remove an app.</p>
+          <p>Only apps on the space\u2019s approved list can read the profile. Two approved apps can use the same profile, and the owner can add or remove an app.</p>
         </div>
       </li>
       <li>
@@ -255,15 +257,15 @@ const home = `${head({
     <div class="build__text">
       <h2 id="build-h">Build an app on it, or run a home.</h2>
       <p>The protocol is an open draft: a written specification, published record definitions called Lexicons, and code under the Apache License 2.0.</p>
-      <p>Cherry Seed is a complete open-source sample dating app. Nobody swipes. You like a profile with a first message, and when that person likes you back, you match and can chat.</p>
+      <p>Cherry Seed is an open sample dating app, exported from Cherishly\u2019s code without Cherishly\u2019s closed parts. Nobody swipes. You like a profile with a first message, and when that person likes you back, you match and can chat.</p>
       <p>The first home runs at <span class="nowrap">pds.opendatingprotocol.com</span>, with an account service at <span class="nowrap">accounts.opendatingprotocol.com</span>.</p>
       <p><a class="btn btn--primary" href="${LINKS.repo}">Code on GitHub</a></p>
     </div>
     <div class="build__side">
       <h3>Run your own home</h3>
-      <p>Take a fresh Ubuntu 24.04 server and a domain you control, point three DNS records at it, then run one command. It sets up an account server, a private dating space, HTTPS and daily backups.</p>
+      <p>Take a fresh Ubuntu 24.04 server, a domain you control and a mail account for sending. Point three DNS records at the server, run the installer and answer its questions. It sets up an account server, a private dating space, HTTPS and daily local backups.</p>
       <div class="code" data-copy>
-        <pre><code>${COMMAND.join("\n")}</code></pre>
+        <pre tabindex="0" aria-label="Install commands"><code>${COMMAND.join("\n")}</code></pre>
         <button type="button" class="code__copy" data-copy-btn aria-label="Copy the install commands">Copy</button>
       </div>
       <ul class="rows">
@@ -277,12 +279,10 @@ const home = `${head({
 
 <section class="section date" id="date" aria-labelledby="date-h">
   <div class="wrap date__inner">
-    <div>
-      <h2 id="date-h">Here to date, not to build?</h2>
-      <p>Cherishly is the first app that uses the protocol. It is a client of the standard, not its owner. It is for adults.</p>
-      <p class="date__actions"><a class="btn btn--primary" href="${LINKS.cherishly}">Visit Cherishly</a></p>
-    </div>
-    <p class="date__test">Not sure what you want yet? The <a href="${LINKS.togetherTest}">Together Test</a> is a free questionnaire about what you want from a relationship.</p>
+    <h2 id="date-h">For people who date</h2>
+    <p>Cherishly is the first app that uses the protocol. It is a client of the standard, not its owner. It is for adults.</p>
+    <p class="date__actions"><a class="btn btn--primary" href="${LINKS.cherishly}">Visit Cherishly</a></p>
+    <p class="date__test">To work out what you want first, try the <a href="${LINKS.togetherTest}">Together Test</a>. It is a free questionnaire about what you want from a relationship.</p>
   </div>
 </section>
 
@@ -290,12 +290,12 @@ const home = `${head({
   <div class="wrap">
     <h2 id="truth-h">What is true today</h2>
     <dl class="facts">
-      <div><dt>A draft</dt><dd>The rules are version 0.4. New fields can only be added as optional ones, and existing fields keep their names and meanings.</dd></div>
+      <div><dt>A draft</dt><dd>The rules are version 0.4. Within the published record types, new fields are only added as optional ones. A breaking change needs a new record type.</dd></div>
       <div><dt>A beta underneath</dt><dd>It runs on the AT Protocol Spaces public beta, live since 1 December 2026. Bluesky has announced no date for leaving the beta.</dd></div>
       <div><dt>Not end-to-end encrypted</dt><dd>Spaces protects data with access control on the hosts that serve it. It does not encrypt it end to end.</dd></div>
-      <div><dt>Deleting has limits</dt><dd>When you delete a profile or withdraw access, apps that follow the rules stop showing it and clear their copies. Nothing can erase a screenshot or a copy someone already made.</dd></div>
+      <div><dt>Deleting has limits</dt><dd>When you delete a profile or withdraw access, apps that follow the rules stop showing it and remove it from their own indexes and caches. A home\u2019s backups can keep it for up to 30 days. Nothing can erase a screenshot or a copy someone already made.</dd></div>
       <div><dt>Adults, and less data</dt><dd>Profiles describe adults. Exact location, date of birth, identity documents and private messages are not part of the protocol.</dd></div>
-      <div><dt>Not the only one</dt><dd>Other dating projects exist on AT Protocol. This one is about shared rules, so that any app can use the same profile.</dd></div>
+      <div><dt>Not the only one</dt><dd>Another dating project already exists on AT Protocol. This one is about shared rules, so that every app you approve can use the same profile.</dd></div>
     </dl>
   </div>
 </section>
@@ -358,16 +358,16 @@ const impressum = legal(
 <p>${O.director}<br>${O.street}, ${O.city}, ${O.country}</p>
 
 <h2>About this website</h2>
-<p>This website describes Open Dating Protocol, an open, shared set of rules for dating apps on AT Protocol. It offers no accounts and no dating service. Dating apps built on the protocol, such as Cherishly, are separate services with their own legal pages.</p>
+<p>This website describes Open Dating Protocol, an open draft of shared rules for dating apps on AT Protocol. This website offers no accounts and no dating service. Dating apps built on the protocol, such as Cherishly, are separate services with their own legal pages.</p>
 
 <h2>Consumer dispute resolution</h2>
 <p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board (\u00a7 36 VSBG). Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 
 <h2>Liability for content</h2>
-<p>We write the content of this website with care, but we cannot guarantee that it is complete, correct and up to date at all times. As a service provider we are responsible for our own content under the general laws (\u00a7 7 (1) DDG). We are not obliged to monitor information from others that we transmit or store, or to look for circumstances that point to illegal activity (\u00a7\u00a7 8 to 10 DDG). Obligations to remove or block information under the general laws remain unaffected. Liability of that kind begins only when we learn of a specific infringement; when we do, we remove the content without delay.</p>
+<p>We write the content of this website with care, but we cannot guarantee that it is complete, correct and up to date at all times. As a service provider we are responsible for our own content under the general laws (\u00a7 7 (1) DDG). We are not obliged to monitor information from others that we transmit or store. Nor must we look for circumstances that point to illegal activity (\u00a7\u00a7 8 to 10 DDG). Obligations to remove or block information under the general laws remain unaffected. Liability of that kind begins only when we learn of a specific infringement; when we do, we remove the content without delay.</p>
 
 <h2>Liability for links</h2>
-<p>This website links to websites of other providers, for example GitHub, Cherishly and the Together Test. We have no influence on their content, and the provider of each linked page is responsible for it. We checked the linked pages for obvious legal violations when we added the links. We remove a link without delay when we learn of an infringement.</p>
+<p>This website links to websites of other providers, for example GitHub, Cherishly and the Together Test. We have no influence on their content, and the provider of each linked page is responsible for it. We remove a link without delay when we learn of an infringement.</p>
 
 <h2>Copyright</h2>
 <p>The texts, images and design of this website are protected by copyright. Copying, editing, distributing or any use beyond the limits of copyright law needs the written consent of the operator. The source code of the protocol is a separate matter: it is published under the <a href="${LINKS.license}">Apache License 2.0</a>.</p>
@@ -381,7 +381,7 @@ const privacy = legal(
   PRIVACY_UPDATED,
   "/privacy/",
   `
-<p>This policy explains which personal data is processed when you visit this website, why, on what legal basis, and what rights you have. The short version: this website sets no cookies, uses no analytics and has no forms. The only data processed is what your browser sends to the server that delivers the page.</p>
+<p>This policy explains which personal data is processed when you visit this website, why, on what legal basis, and what rights you have. The short version: this website sets no cookies, uses no analytics and has no forms. If you only visit, the only data processed is what your browser sends to the server that delivers the page.</p>
 
 <h2>1. Who is responsible</h2>
 <p>The controller under the EU General Data Protection Regulation (GDPR) and the UK GDPR is:<br>${O.name}, ${O.street}, ${O.city}, ${O.country}<br>Represented by its director, ${O.director}<br>Email: ${mail}</p>
@@ -391,17 +391,17 @@ const privacy = legal(
 <p>This site sets no cookies and uses no local storage. It uses no analytics, no tracking, no advertising networks and no social media plugins. It has no contact form, no accounts, no newsletter and no comments. The fonts are stored on this site itself, so loading a page sends nothing to a font service. Because there are no cookies, there is no cookie banner and no cookie policy.</p>
 
 <h2>3. Hosting and server logs</h2>
-<p>The site is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (\u201cGitHub\u201d). When you open a page, your browser automatically sends data that the servers need to deliver it and keep it secure: your IP address, the date and time, the page requested, the referring page, and your browser and operating system. GitHub processes your IP address in its server logs. How GitHub handles this data is described in <a href="${LINKS.githubPrivacy}">GitHub\u2019s privacy statement</a>.</p>
+<p>The site is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (\u201cGitHub\u201d). When you open a page, your browser automatically sends data that the servers need to deliver it and keep it secure. This is your IP address, the date and time, the page requested, the referring page, and your browser and operating system. GitHub processes your IP address in its server logs. How GitHub handles this data is described in <a href="${LINKS.githubPrivacy}">GitHub\u2019s privacy statement</a>.</p>
 <p>We have no access to these logs and do not combine them with other data. Legal basis: Art. 6 (1) (f) GDPR. Our legitimate interest is a website that works and is secure.</p>
 
 <h2>4. Links to other websites</h2>
-<p>This site links to GitHub, Cherishly and the Together Test. Nothing is sent to them until you click a link. After that, their own privacy policies apply.</p>
+<p>This site links to GitHub, Cherishly, the Together Test and Godspeed Mission Control. Nothing is sent to them until you click a link. After that, their own privacy policies apply.</p>
 
 <h2>5. Email</h2>
-<p>If you write to ${mail}, we process your email address and the content of your message to answer you. Legal basis: Art. 6 (1) (f) GDPR, our interest in answering questions; or Art. 6 (1) (b) GDPR, if your message concerns a contract. We delete the message when the matter is settled, unless the law requires us to keep it.</p>
+<p>If you write to ${mail}, we process your email address and the content of your message to answer you. Legal basis: Art. 6 (1) (f) GDPR, our interest in answering questions. We delete the message when the matter is settled, unless the law requires us to keep it.</p>
 
 <h2>6. Transfers outside the EU and UK</h2>
-<p>GitHub may process data in the USA. Such transfers take place on the basis of the EU-US Data Privacy Framework (and its UK extension) or the European Commission\u2019s standard contractual clauses, as GitHub describes in its privacy statement.</p>
+<p>GitHub may process data in the USA. Such transfers rely on the EU-US Data Privacy Framework (and its UK extension) or the European Commission\u2019s standard contractual clauses. GitHub describes this in its privacy statement.</p>
 
 <h2>7. Your rights</h2>
 <p>You have the right to:</p>
@@ -410,9 +410,7 @@ const privacy = legal(
 <li>have incorrect data corrected (Art. 16 GDPR)</li>
 <li>have your data deleted (Art. 17 GDPR)</li>
 <li>have processing restricted (Art. 18 GDPR)</li>
-<li>receive your data in a portable format (Art. 20 GDPR)</li>
 <li>object at any time to processing based on our legitimate interest, for reasons arising from your particular situation (Art. 21 GDPR)</li>
-<li>withdraw a consent you gave, with effect for the future (Art. 7 (3) GDPR)</li>
 <li>complain to a data protection supervisory authority (Art. 77 GDPR), in particular in the EU country where you live or work. In the UK this is the Information Commissioner\u2019s Office (ico.org.uk).</li>
 </ul>
 <p>To use any of these rights, write to ${mail}.</p>
@@ -440,7 +438,7 @@ const notFound = `${head({ title: `Page not found | ${SITE.name}`, description: 
 <main id="main" class="legal">
   <div class="wrap legal__wrap">
     <h1>This page has closed.</h1>
-    <p class="lede-dark">Unlike a dating profile, it is gone. Go back to the start, or read the code.</p>
+    <p class="lede-dark">It did not live in your own account, so it is gone. Go back to the start, or read the code.</p>
     <p class="actions"><a class="btn btn--primary-dark" href="/">Back to the home page</a> <a class="btn btn--ghost-dark" href="${LINKS.repo}">Code on GitHub</a></p>
   </div>
 </main>

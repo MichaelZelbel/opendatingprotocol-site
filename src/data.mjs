@@ -6,7 +6,7 @@ export const SITE = {
   email: "support@opendatingprotocol.com",
   tagline: "Dating apps close. Your profile shouldn\u2019t.",
   description:
-    "Open Dating Protocol is a draft set of shared rules for dating apps on AT Protocol. Your dating profile lives in your own account and works in every app that joins.",
+    "Open Dating Protocol is a draft set of shared rules for dating apps on AT Protocol. Your dating profile lives in your own account, and any app you approve can use it.",
   built: "2026-12-19",
 };
 
