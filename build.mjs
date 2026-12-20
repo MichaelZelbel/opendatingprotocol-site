@@ -1,4 +1,4 @@
-// Build the site into the repository root. GitHub Pages runs no build, so the output is committed.
+// Build the site into the repository root. The server serves the committed output and runs no build.
 //   node build.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -391,8 +391,9 @@ const privacy = legal(
 <p>This site sets no cookies and uses no local storage. It uses no analytics, no tracking, no advertising networks and no social media plugins. It has no contact form, no accounts, no newsletter and no comments. The fonts are stored on this site itself, so loading a page sends nothing to a font service. Because there are no cookies, there is no cookie banner and no cookie policy.</p>
 
 <h2>3. Hosting and server logs</h2>
-<p>The site is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (\u201cGitHub\u201d). When you open a page, your browser automatically sends data that the servers need to deliver it and keep it secure. This is your IP address, the date and time, the page requested, the referring page, and your browser and operating system. GitHub processes your IP address in its server logs. How GitHub handles this data is described in <a href="${LINKS.githubPrivacy}">GitHub\u2019s privacy statement</a>.</p>
-<p>We have no access to these logs and do not combine them with other data. Legal basis: Art. 6 (1) (f) GDPR. Our legitimate interest is a website that works and is secure.</p>
+<p>The site runs on a server that we rent from Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany. The server stands in a data centre in Finland, so the data stays in the EU. When you open a page, your browser automatically sends data that the server needs to deliver it. This is your IP address, the date and time, the page requested, the referring page, and your browser and operating system. We use this data only to deliver the page and to keep the server secure.</p>
+<p>The web server keeps no log of visits. Only when a request fails with an error on the server can that error be recorded, together with your IP address, in the server\u2019s system log. Only we can read that log, and it deletes its oldest entries as it fills up.</p>
+<p>We do not combine this data with other data. Legal basis: Art. 6 (1) (f) GDPR. Our legitimate interest is a website that works and is secure.</p>
 
 <h2>4. Links to other websites</h2>
 <p>This site links to GitHub, Cherishly, the Together Test and Godspeed Mission Control. Nothing is sent to them until you click a link. After that, their own privacy policies apply.</p>
@@ -401,7 +402,7 @@ const privacy = legal(
 <p>If you write to ${mail}, we process your email address and the content of your message to answer you. Legal basis: Art. 6 (1) (f) GDPR, our interest in answering questions. We delete the message when the matter is settled, unless the law requires us to keep it.</p>
 
 <h2>6. Transfers outside the EU and UK</h2>
-<p>GitHub may process data in the USA. Such transfers rely on the EU-US Data Privacy Framework (and its UK extension) or the European Commission\u2019s standard contractual clauses. GitHub describes this in its privacy statement.</p>
+<p>The server is in the EU, and the data stays there.</p>
 
 <h2>7. Your rights</h2>
 <p>You have the right to:</p>
@@ -422,7 +423,7 @@ const privacy = legal(
 <p>We update this policy when the website or the law changes. The date at the top shows the current version.</p>
 
 <p>See also: <a href="/impressum/">Imprint</a></p>`,
-  "Privacy policy for opendatingprotocol.com: no cookies, no analytics, and what GitHub Pages processes when you visit.",
+  "Privacy policy for opendatingprotocol.com: no cookies, no analytics, and what our server processes when you visit.",
 );
 
 // ---------- 404 ----------
@@ -457,6 +458,4 @@ out(
     .join("\n")}\n</urlset>\n`,
 );
 out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
-out("CNAME", "opendatingprotocol.com\n");
-out(".nojekyll", "");
 console.log("built");

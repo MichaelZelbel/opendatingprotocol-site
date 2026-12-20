@@ -37,7 +37,7 @@ export const OPERATOR = {
 export const LEGAL_UPDATED = "17 November 2026";
 
 // This site's privacy policy is new, so it carries its own date (Porchlight's model date predates the site).
-export const PRIVACY_UPDATED = "19 December 2026";
+export const PRIVACY_UPDATED = "20 December 2026";
 
 export const NAV = [
   { href: "/#why", label: "Why" },
