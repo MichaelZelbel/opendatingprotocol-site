@@ -22,7 +22,7 @@ Quoted from the task (2026-12-19, D-486):
 
 **Real assets.** None (no photos, no logo). Everything is drawn: a profile card built from the protocol's real field names and shared values, app windows, a home. No people, no stock imagery. (Visual material: drawn object plus a real command a builder can run.)
 
-**Facts we were given** (everything on the page is one of these or is marked in Claims to confirm): README.md, spec/PROTOCOL.md (draft 0.4), deploy/self-host/FULL-HOME.md, apps/cherry-seed, LICENSE (Apache 2.0) of the protocol repository; the first home pds.opendatingprotocol.com with accounts.opendatingprotocol.com; Cherishly as first client and the Together Test; the contact address; the operator data in porchlight's legal.ts.
+**Facts we were given** (everything on the page is one of these or is marked in Claims to confirm): README.md, spec/PROTOCOL.md (draft 0.5), deploy/self-host/FULL-HOME.md, apps/cherry-seed, LICENSE (Apache 2.0) of the protocol repository; the first home pds.opendatingprotocol.com with accounts.opendatingprotocol.com; Cherishly as first client and the Together Test; the contact address; the operator data in porchlight's legal.ts.
 
 ## Plan v1 (first instinct)
 
@@ -95,7 +95,7 @@ Quoted from the task (2026-12-19, D-486):
         far panels  near panels  house       [Run your own home]
                                               .--card--. (peeks in view)
    ```
-2. Why now. Job: show the difference in one glance. Takeaway: an app can close, the profile does not. Wide diagram (large) with a small muted diagram above it. Short honest line: matches and chats stay with the app that holds them.
+2. Why now. Job: show the difference in one glance. Takeaway: an app can close, the profile does not. Wide diagram (large) with a small muted diagram above it. Short honest line: chats can go along now, likes and matches without a chat stay behind.
 3. How it works. Job: three steps. Takeaway: you hold it, you allow apps, an app closing is survivable. A vertical sequence with big numerals.
 4. The market line. Job: the bigger idea. Takeaway: nobody should own the data, so new apps can start fair. A statement on teal, set large, no metrics.
 5. Build on it. Job: the builder's next step. Takeaway: it is open, runnable, one command. Text on the left, the command block and link rows (hairlines) on the right; stacked on phone.
@@ -125,7 +125,7 @@ Quoted from the task (2026-12-19, D-486):
 Things the page says that are inferred, framed by us or not directly stated in the source files. Michael (or the owner of the protocol) confirms each before the page goes live.
 
 1. "Dating apps close." and "When a dating app closes, it can take your profile, your matches and your chats with it", stated as a general fact of the market, without naming any company. This is Michael's framing.
-2. "Matches and chats stay with the app that held them. The profile is the part you carry." The source says apps keep likes, matches and chats under their own rules and only the profile and listings are portable. The page does not promise the chats.
+2. "Your chats can go along now, too. Likes and matches without a chat stay behind." The source (the protocol's chapter "Chats", 0.3.0) says a chat is kept in the account of both people and can be brought to another app that follows the rules; likes and matches without a chat are not in any account. The page promises only that a chat can go along, never that every app will take it.
 3. The market statement ("a new app does not need to win a database first. It can compete on how well it helps people meet") is our wording of Michael's "levelled, democratized, for new companies".
 4. "Another dating project already exists on AT Protocol." From the brief ("at least one"). The page names none.
 5. "Cherishly is the first app that uses the protocol ... a client of the standard, not its owner ... for adults." README says first client, not the owner; "for adults" is from Cherishly's own imprint text. Whether Cherishly is open to everyone or invite only is not on the page.
@@ -133,7 +133,7 @@ Things the page says that are inferred, framed by us or not directly stated in t
 7. Cherry Seed: "an open sample dating app, exported from Cherishly's code without Cherishly's closed parts. Nobody swipes. You like a profile with a first message, and when that person likes you back, you match and can chat." From apps/cherry-seed/README.md. Its licence is not stated on the page; the README says "see LICENSE once published" and MISSION.md lists Cherry Seed's licence as undecided. The footer says the project is open source under Apache 2.0, which holds for the repository's LICENSE; confirm it covers Cherry Seed.
 8. The repository goes public today (brief). Every GitHub link on the page (repository, protocol draft, Cherry Seed, home guide, LICENSE, the clone command) fails until it is public.
 9. The origin line names Michael Zelbel and says his personal AI, Godspeed Mission Control, put his interests together and came up with the protocol. From his words today; naming him as the person behind it is his decision.
-10. "Version 0.4" is from the title of spec/PROTOCOL.md ("draft 0.4").
+10. "Version 0.5" is from the title of spec/PROTOCOL.md ("draft 0.5").
 11. "A home's backups can keep it for up to 30 days": from FULL-HOME.md (30-day expiry of older encrypted backups on the home).
 12. Who operates pds.opendatingprotocol.com and accounts.opendatingprotocol.com is not stated on the legal pages. If Zelbel Limited operates them, the Impressum and privacy policy need a sentence about that; today they cover this website only.
 13. Legal pages: adapted from the Porchlight (Cherishly) pages with exactly OPERATOR and LEGAL_UPDATED from legal.ts. The operator is a UK limited company while the site is run from Germany; the imprint keeps the model's German wording (Section 5 DDG). The privacy policy carries its own date (20 December 2026) because the model's imprint date (17 November 2026) predates this site. The site is hosted on the owner's own rented Hetzner server in Finland (web server keeps no visit log, only server errors reach the system log); these hosting facts come from the owner, not from a check of the server. A lawyer or Michael should read both pages once.

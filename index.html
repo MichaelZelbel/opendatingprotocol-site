@@ -95,7 +95,7 @@
       <h2 id="why-h">Today, the app owns your profile.</h2>
       <p>When a dating app closes, it can take your profile, your matches and your chats with it. You start again from nothing.</p>
       <p>With Open Dating Protocol, your profile lives in your own AT Protocol account. Apps read it with your permission. An app can close. Your profile stays.</p>
-      <p class="why__note">Matches and chats stay with the app that held them. The profile is the part you carry.</p>
+      <p class="why__note">Your chats can go along now, too. Likes and matches without a chat stay behind.</p>
     </div>
     <div class="why__figs">
       <figure class="fig fig--today">
@@ -207,11 +207,11 @@ sudo bash open-dating-protocol/deploy/self-host/install-home.sh</code></pre>
   <div class="wrap">
     <h2 id="truth-h">What is true today</h2>
     <dl class="facts">
-      <div><dt>A draft</dt><dd>The rules are version 0.4. Within the published record types, new fields are only added as optional ones. A breaking change needs a new record type.</dd></div>
+      <div><dt>A draft</dt><dd>The rules are version 0.5. Within the published record types, new fields are only added as optional ones. A breaking change needs a new record type.</dd></div>
       <div><dt>A beta underneath</dt><dd>It runs on the AT Protocol Spaces public beta, live since 1 December 2026. Bluesky has announced no date for leaving the beta.</dd></div>
-      <div><dt>Not end-to-end encrypted</dt><dd>Spaces protects data with access control on the hosts that serve it. It does not encrypt it end to end.</dd></div>
-      <div><dt>Deleting has limits</dt><dd>When you delete a profile or withdraw access, apps that follow the rules stop showing it and remove it from their own indexes and caches. A home’s backups can keep it for up to 30 days. Nothing can erase a screenshot or a copy someone already made.</dd></div>
-      <div><dt>Adults, and less data</dt><dd>Profiles describe adults. Exact location, date of birth, identity documents and private messages are not part of the protocol.</dd></div>
+      <div><dt>Not end-to-end encrypted</dt><dd>Spaces protects data with access control on the hosts that serve it. It does not encrypt it end to end, and that includes chats.</dd></div>
+      <div><dt>Deleting has limits</dt><dd>When you delete a profile or withdraw access, apps that follow the rules stop showing it and remove it from their own indexes and caches. A home’s backups can keep it for up to 30 days. Nothing can erase a screenshot or a copy someone already made. Deleting your own copy of a chat does not delete the other person’s copy.</dd></div>
+      <div><dt>Adults, and less data</dt><dd>Profiles describe adults. Exact location, date of birth and identity documents are not part of the protocol. Chats are, in a space of their own, apart from the profile.</dd></div>
       <div><dt>Not the only one</dt><dd>Another dating project already exists on AT Protocol. This one is about shared rules, so that every app you approve can use the same profile.</dd></div>
     </dl>
   </div>
