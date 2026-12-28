@@ -264,6 +264,7 @@ const home = `${head({
     <div class="build__side">
       <h3>Run your own home</h3>
       <p>Take a fresh Ubuntu 24.04 server, a domain you control and a mail account for sending. Point three DNS records at the server, run the installer and answer its questions. It sets up an account server, a private dating space, HTTPS and daily local backups.</p>
+      <p>A home needs at least one dating app that checks that its members are adults. If you have no app yet, <a href="${LINKS.cherrySeedServer}">install Cherry Seed and a home together</a> on the same server instead.</p>
       <div class="code" data-copy>
         <pre tabindex="0" aria-label="Install commands"><code>${COMMAND.join("\n")}</code></pre>
         <button type="button" class="code__copy" data-copy-btn aria-label="Copy the install commands">Copy</button>
@@ -292,7 +293,7 @@ const home = `${head({
     <dl class="facts">
       <div><dt>A draft</dt><dd>The rules are version 0.5. Within the published record types, new fields are only added as optional ones. A breaking change needs a new record type.</dd></div>
       <div><dt>A beta underneath</dt><dd>It runs on the AT Protocol Spaces public beta, live since 1 December 2026. Bluesky has announced no date for leaving the beta.</dd></div>
-      <div><dt>Not end-to-end encrypted</dt><dd>Spaces protects data with access control on the hosts that serve it. It does not encrypt it end to end, and that includes chats.</dd></div>
+      <div><dt>Not end-to-end encrypted</dt><dd>Spaces protects data with access control on the hosts that serve it. It does not encrypt it end to end, and that includes chats. So the people who run your home server are technically able to read your profile and your chats.</dd></div>
       <div><dt>Deleting has limits</dt><dd>When you delete a profile or withdraw access, apps that follow the rules stop showing it and remove it from their own indexes and caches. A home\u2019s backups can keep it for up to 30 days. Nothing can erase a screenshot or a copy someone already made. Deleting your own copy of a chat does not delete the other person\u2019s copy.</dd></div>
       <div><dt>Adults, and less data</dt><dd>Profiles describe adults. Exact location, date of birth and identity documents are not part of the protocol. Chats are, in a space of their own, apart from the profile.</dd></div>
       <div><dt>Not the only one</dt><dd>Another dating project already exists on AT Protocol. This one is about shared rules, so that every app you approve can use the same profile.</dd></div>
