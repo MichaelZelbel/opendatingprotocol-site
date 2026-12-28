@@ -7,13 +7,14 @@ export const SITE = {
   tagline: "Dating apps close. Your profile shouldn\u2019t.",
   description:
     "Open Dating Protocol is a draft set of shared rules for dating apps on AT Protocol. Your dating profile lives in your own account, and any app you approve can use it.",
-  built: "2026-12-19",
+  built: "2026-12-28",
 };
 
 export const LINKS = {
   repo: "https://github.com/MichaelZelbel/open-dating-protocol",
   spec: "https://github.com/MichaelZelbel/open-dating-protocol/blob/main/spec/PROTOCOL.md",
   cherrySeed: "https://github.com/MichaelZelbel/open-dating-protocol/tree/main/apps/cherry-seed",
+  cherrySeedServer: "https://github.com/MichaelZelbel/open-dating-protocol/blob/main/deploy/self-host/README.md#cherry-seed",
   homeGuide: "https://github.com/MichaelZelbel/open-dating-protocol/blob/main/deploy/self-host/FULL-HOME.md",
   license: "https://github.com/MichaelZelbel/open-dating-protocol/blob/main/LICENSE",
   cherishly: "https://cherishly.love",
